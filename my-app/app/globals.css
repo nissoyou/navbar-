@@ -1,0 +1,89 @@
+/**
+ * globals.css — Global styles imported once in layout.tsx
+ *
+ * Tailwind CSS v4 is loaded via @import instead of a separate config file.
+ * Custom design tokens (colors, fonts, radius) are defined in @theme so you
+ * can use them as Tailwind classes like `bg-background` or `text-foreground`.
+ *
+ * IMPORTANT: Tailwind v4 only turns a CSS variable into a utility class if
+ * it uses one of Tailwind's recognized namespaces:
+ *   --color-*   -> bg-*, text-*, border-*, ring-*, fill-*, etc.
+ *   --font-*    -> font-*
+ *   --radius-*  -> rounded-*
+ *   --shadow-*  -> shadow-*
+ * Variables without a namespace (e.g. plain `--surface`) are valid CSS
+ * custom properties but Tailwind will NOT generate `bg-surface` etc. from
+ * them — the class will silently compile to nothing.
+ */
+@import "tailwindcss";
+
+/* Register custom CSS variables as Tailwind theme tokens */
+@theme inline {
+  --color-background: #f8fafc;
+  --color-foreground: #111827;
+  --color-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-surface: #ffffff;
+  --radius-card: 1.5rem;
+  --shadow-card: 0 24px 80px -40px rgba(15, 23, 42, 0.25);
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+/* Automatically switch colors when the user's OS is in dark mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: #030712;
+    --color-foreground: #f8fafc;
+    --color-muted: #94a3b8;
+    --color-border: #334155;
+    --color-surface: #0f172a;
+  }
+}
+
+/* Base resets and defaults applied to every page */
+@layer base {
+  :root {
+    color-scheme: light;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    line-height: 1.5;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: rgba(79, 70, 229, 0.18);
+    color: inherit;
+  }
+}
